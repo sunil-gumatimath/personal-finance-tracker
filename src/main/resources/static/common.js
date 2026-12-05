@@ -557,7 +557,10 @@ function openQuickAddModal() {
     errEl.hidden = true;
   }
   const dateEl = quickAddModal.querySelector("#qaDate");
-  if (dateEl && !dateEl.value) dateEl.value = today();
+  if (dateEl) {
+    dateEl.max = today();
+    if (!dateEl.value) dateEl.value = today();
+  }
   if (quickAddSyncDot) quickAddSyncDot();
   if (!quickAddModal.open) quickAddModal.showModal();
   quickAddModal.querySelector("#qaAmount")?.focus();
@@ -624,6 +627,7 @@ function initQuickAddModal() {
   const qaNote = modal.querySelector("#qaNote");
   const qaSave = modal.querySelector("#qaSave");
   const qaMsg = modal.querySelector("#qaMessage");
+  qaDate.max = today();
   qaDate.value = today();
 
   wireDateChips(modal);
@@ -669,6 +673,7 @@ function initQuickAddModal() {
           })
         });
         qaForm.reset();
+        qaDate.max = today();
         qaDate.value = today();
         quickAddSyncDot();
         close();

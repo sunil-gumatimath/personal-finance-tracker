@@ -8,6 +8,7 @@ const empty = document.getElementById("empty");
 const idInput = document.getElementById("id");
 const typeInput = document.getElementById("type");
 const categoryInput = document.getElementById("category");
+const dateInput = document.getElementById("date");
 const saveBtn = document.getElementById("save");
 const cancelBtn = document.getElementById("cancel");
 
@@ -31,7 +32,8 @@ let sortField = "date";
 let sortDir = "desc";
 let visibleLimit = PAGE_SIZE;
 
-document.getElementById("date").value = today();
+dateInput.max = today();
+dateInput.value = today();
 
 function getCategoryList() {
   const type = typeInput.value;
@@ -56,6 +58,7 @@ function setFormOpen(open) {
   formPanel.hidden = !open;
   toggleFormBtn.setAttribute("aria-expanded", String(open));
   toggleFormBtn.textContent = open ? "Hide form" : "+ Add transaction";
+  if (open) dateInput.max = today();
 }
 
 toggleFormBtn.addEventListener("click", () => {
@@ -82,7 +85,8 @@ function payload() {
 function resetForm() {
   form.reset();
   idInput.value = "";
-  document.getElementById("date").value = today();
+  dateInput.max = today();
+  dateInput.value = today();
   if (formHeading) formHeading.textContent = "Add transaction";
   saveBtn.textContent = "Add";
   cancelBtn.hidden = true;
@@ -364,7 +368,7 @@ rows.addEventListener("click", (e) => {
     typeInput.value = item.type;
     categoryInput.value = item.category;
     document.getElementById("amount").value = item.amount;
-    document.getElementById("date").value = today();
+    dateInput.value = today();
     document.getElementById("note").value = item.note || "";
     syncPickerDot();
     formPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -382,7 +386,7 @@ rows.addEventListener("click", (e) => {
     categoryInput.value = item.category;
     syncPickerDot();
     document.getElementById("amount").value = item.amount;
-    document.getElementById("date").value = item.date;
+    dateInput.value = item.date;
     document.getElementById("note").value = item.note || "";
     if (formHeading) formHeading.textContent = "Edit transaction";
     saveBtn.textContent = "Update";

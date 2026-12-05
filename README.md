@@ -32,7 +32,7 @@ another account's transactions or budgets.
 | Database   | MySQL 8                                                       |
 | Frontend   | Plain HTML, CSS and JavaScript; Chart.js vendored locally     |
 | Build      | Maven (wrapper included)                                      |
-| Packaging  | Executable jar; multi-stage `Dockerfile`                      |
+| Packaging  | Executable jar                                                |
 
 ## Pages
 
@@ -113,20 +113,6 @@ DB_URL=jdbc:mysql://db:3306/personal_finance \
 DB_USERNAME=app DB_PASSWORD=secret \
 java -jar target/personal-finance-1.0.0.jar
 ```
-
-## Docker
-
-```bash
-docker build -t personal-finance .
-docker run -p 8080:8080 \
-  -e SPRING_PROFILES_ACTIVE=prod \
-  -e DB_URL=jdbc:mysql://host.docker.internal:3306/personal_finance \
-  -e DB_USERNAME=root -e DB_PASSWORD=root \
-  personal-finance
-```
-
-The image is built in two stages: Maven compiles the jar, then it is copied into
-a Temurin 17 JRE image.
 
 ## Project structure
 

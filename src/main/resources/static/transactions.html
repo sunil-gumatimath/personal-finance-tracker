@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions · Personal Finance</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("theme")
+      || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    if (localStorage.getItem("rail") === "collapsed") {
+      document.documentElement.classList.add("rail-collapsed");
+    }
+    if (localStorage.getItem("privacy") === "masked") {
+      document.documentElement.classList.add("amounts-masked");
+    }
+  </script>
+</head>
+<body class="app">
+  <header class="topbar">
+    <span class="brand">Personal Finance</span>
+    <span class="session">Signed in as <span id="user"></span><button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></span>
+  </header>
+
+  <aside class="sidenav" aria-label="Sections">
+    <div class="sidenav-head">
+      <a href="index.html" class="sidenav-brand" title="Personal Finance">
+        <img src="favicon.svg" alt="" class="sidenav-logo" width="26" height="26">
+        <span class="sidenav-title">Personal Finance</span>
+      </a>
+      <button type="button" class="rail-toggle" aria-label="Collapse navigation" aria-expanded="true" title="Collapse navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Primary">
+      <span class="nav-group-label">Overview</span>
+      <a href="index.html" title="Dashboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+        <span class="label">Dashboard</span>
+      </a>
+      <a href="transactions.html" class="active" aria-current="page" title="Transactions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13"/><path d="M14 5l3 3-3 3"/><path d="M20 16H7"/><path d="M10 13l-3 3 3 3"/></svg>
+        <span class="label">Transactions</span>
+      </a>
+      <a href="budgets.html" title="Budgets">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.2"/><path d="M3 10.5h18"/><path d="M16 15h2"/></svg>
+        <span class="label">Budgets</span>
+      </a>
+      <a href="recurring.html" title="Recurring">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg>
+        <span class="label">Recurring</span>
+      </a>
+      <span class="nav-group-label">Insights</span>
+      <a href="categories.html" title="Categories">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a3 3 0 0 1 3-3h4l8 8-6 6-8-8V7z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg>
+        <span class="label">Categories</span>
+      </a>
+      <a href="reports.html" title="Reports">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V8"/><path d="M17 20v-9"/></svg>
+        <span class="label">Reports</span>
+      </a>
+      <span class="nav-group-label">Settings</span>
+      <a href="account.html" title="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <span class="label">Account</span>
+      </a>
+    </nav>
+    <div class="sidenav-footer">
+      <button type="button" id="logout" class="logout" title="Log out">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M16 8l4 4-4 4"/><path d="M20 12H9"/></svg>
+        <span class="label">Log out</span>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Transactions</h1>
+        <p class="lede">Every entry for your account, newest first.</p>
+      </div>
+      <div class="page-head-actions">
+        <button type="button" id="toggleFormBtn" aria-expanded="false" aria-controls="formPanel">+ Add transaction</button>
+      </div>
+    </div>
+    <p id="message" role="alert" hidden></p>
+    <p id="status" class="status-ok status-banner" role="status" aria-live="polite" hidden></p>
+
+    <section class="cards">
+      <article class="card"><span>Income</span><strong id="income" class="money">—</strong></article>
+      <article class="card"><span>Expense</span><strong id="expense" class="money">—</strong></article>
+      <article class="card"><span>Balance</span><strong id="balance" class="money">—</strong></article>
+    </section>
+
+    <section class="panel" id="formPanel" hidden>
+      <div class="panel-head">
+        <h2 id="formHeading">Add transaction</h2>
+        <button type="button" id="closeFormBtn" class="btn-secondary">Close</button>
+      </div>
+      <form id="form">
+        <input type="hidden" id="id">
+        <div class="field">
+          <label for="type">Type</label>
+          <select id="type" required>
+            <option value="INCOME">Income</option>
+            <option value="EXPENSE" selected>Expense</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <input id="category" maxlength="40" placeholder="Choose or type a category" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+        </div>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="date">Date</label>
+            <span class="date-chips">
+              <button type="button" class="chip-btn" data-date-target="date" data-date-offset="0">Today</button>
+              <button type="button" class="chip-btn" data-date-target="date" data-date-offset="-1">Yesterday</button>
+            </span>
+          </div>
+          <input id="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="note">Note</label>
+          <input id="note" maxlength="255" placeholder="Optional">
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="save">Add</button>
+          <button type="button" id="cancel" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters">
+        <div class="field">
+          <label for="filterType">Filter type</label>
+          <select id="filterType">
+            <option value="">All types</option>
+            <option value="INCOME">Income</option>
+            <option value="EXPENSE">Expense</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterCategory">Filter category</label>
+          <select id="filterCategory">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterMonth">Filter month</label>
+          <select id="filterMonth">
+            <option value="">All months</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterSearch">Search</label>
+          <input id="filterSearch" type="search" placeholder="Category or note (Press /)">
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <span id="resultCount" class="result-count"></span>
+        <button type="button" id="clearFilters" class="btn-secondary" hidden>Clear filters</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h2>History</h2>
+      <div class="table-wrap">
+        <table class="wide-table mobile-cards">
+          <thead>
+            <tr>
+              <th><button type="button" class="sort-btn active" data-sort="date">Date <span class="sort-ind">↓</span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="type">Type <span class="sort-ind"></span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="category">Category <span class="sort-ind"></span></button></th>
+              <th class="num"><button type="button" class="sort-btn" data-sort="amount">Amount <span class="sort-ind"></span></button></th>
+              <th>Note</th>
+              <th class="num">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="tableFooter" class="table-footer" hidden>
+        <span id="pageInfo"></span>
+        <div class="table-footer-actions">
+          <button type="button" id="showMoreBtn" class="btn-secondary">Show more</button>
+          <button type="button" id="showAllBtn" class="btn-secondary">Show all</button>
+        </div>
+      </div>
+      <p class="empty" id="empty" hidden>No transactions yet. Add your first entry above.</p>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="transactions.js"></script>
+</body>
+</html>

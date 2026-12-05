@@ -1,0 +1,9 @@
+target/
+*.log
+*.err
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
